@@ -62,3 +62,43 @@ Accept: application/json
 Authorization: Bearer
 
 
+
+###Autogestion: el usuario autenticado consulta su propio perfil
+# IMPORTANTE: Requiere agregar el token en Authorization: Bearer <jwt>
+GET http://localhost:8080/v1/usuarios/perfil
+Accept: application/json
+Authorization: Bearer
+
+###Autogestion: el usuario autenticado actualiza su perfil
+# Solo cambia nombre, apellidos, telefono y genero. Si se envian rol, correo o bloqueado, se ignoran.
+PATCH http://localhost:8080/v1/usuarios/perfil
+Content-Type: application/json
+Authorization: Bearer
+
+{
+  "nombre": "Ana",
+  "primerApellido": "Prueba",
+  "segundoApellido": "",
+  "telefono": "3111111111",
+  "genero": "FEMENINO",
+  "rol": "ADMIN"
+}
+
+###Autogestion: el usuario autenticado cambia su contrasena (requiere la actual)
+PATCH http://localhost:8080/v1/usuarios/cambiar-contrasena
+Content-Type: application/json
+Authorization: Bearer
+
+{
+  "contrasenaActual": "ClaveActual.2026",
+  "contrasenaNueva": "ClaveNueva#2027"
+}
+
+###Autogestion: el usuario autenticado elimina su cuenta (solo sin trabajos ni postulaciones)
+DELETE http://localhost:8080/v1/usuarios/cuenta
+Content-Type: application/json
+Authorization: Bearer
+
+{
+  "contrasena": "ClaveNueva#2027"
+}
